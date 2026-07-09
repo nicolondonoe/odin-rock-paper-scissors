@@ -70,6 +70,11 @@ FUNCTION play game
                 substract 1 to i
                 Print it's a tie
 
+    IF user score is greater than computer score
+        print you won!
+    ELSE 
+        print you lost...
+
 
 
 
