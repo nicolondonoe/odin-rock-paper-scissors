@@ -10,13 +10,13 @@ function getComputerChoice() {
     // Assign rock, paper or scissor
     let computerChoice;
     if (randomNumber === 0) {
-        computerChoice = "Rock";
+        computerChoice = "rock";
     }
     else if (randomNumber === 1) {
-        computerChoice = "Paper";
+        computerChoice = "paper";
     }
     else {
-        computerChoice = "Scissors"
+        computerChoice = "scissors"
     }
     
    return computerChoice; 
