@@ -2,6 +2,8 @@
 let humanScore = 0;
 let computerScore = 0;
 const buttons = document.querySelectorAll("button");
+const header = document.querySelector("h2");
+
 
 
 
@@ -10,7 +12,7 @@ const buttons = document.querySelectorAll("button");
 // Functions
 function getComputerChoice() {
   // Generate random number between 0 and 3
-  let randomNumber = Math.floor(Math.random() * 3) + 1;
+  let randomNumber = Math.floor(Math.random() * 3);
 
   // Assign rock, paper or scissor
   let computerChoice;
@@ -39,38 +41,39 @@ function playRound(e) {
   let humanSelection = getHumanChoice(e);
 
   if (humanSelection === computerSelection) {
+    header.textContent = "It's a tie!"
     return 'tie';
   } else {
     // if user chooses rock
     if (humanSelection === 'rock' && computerSelection === 'scissors') {
       humanScore++;
-      console.log('You win!');
+      header.textContent = "Rock beats scissors. You win!"
 
     } else if (humanSelection === 'rock') {
       computerScore++;
-      console.log('You lose!');
+      header.textContent = "Computer choice is " + computerSelection + ". You lose..."
     }
 
     // if user chooses scissors
     if (humanSelection === 'scissors' && computerSelection === 'paper') {
       humanScore++;
-      console.log('You win!');
-
+      header.textContent = "Scissors beats paper. You win!"
+      
     }
     else if (humanSelection === 'scissors') {
       computerScore++;
-      console.log('You lose!');
+      header.textContent = "Computer choice is " + computerSelection + ". You lose..."
     }
 
     // if user chooses paper
     if (humanSelection === 'paper' && computerSelection === 'rock') {
       humanScore++;
-      console.log('You win!');
+      console.log('Paper beats rock, you win!');
 
     }
     else if (humanSelection === 'paper') {
       computerScore++;
-      console.log('You lose!');
+      header.textContent = "Computer choice is " + computerSelection + ". You lose..."
     }
   }
 }
