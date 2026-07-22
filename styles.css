@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+body {
+  font-family: Roboto, monospace, "Courier";
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+.selection {
+  flex: 0 1 150px;
+}
+
+button {
+  box-shadow: 0 0 1em;
+  background-color: rgb(72, 119, 190);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  box-sizing: border-box;
+  padding-block: 1em;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 15px;
+}
