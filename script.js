@@ -88,12 +88,15 @@ function playRound(e) {
     }
   }
 
-  if (round !== 5) {
-    round = humanScore+computerScore;
-    roundText.textContent = "Round: " + round;
-  }
-  else {
+
+  round = humanScore+computerScore;
+  roundText.textContent = "Round: " + round;
+  
+  if (round === 5) {
    winner = getWinner(humanScore, computerScore);
+   console.log(winner);
+   displayWinner(winner);
+   resetScores();
   }
 
   
@@ -109,7 +112,23 @@ function getWinner(humanScore, computerScore) {
   }
 }
 
+function displayWinner(winner) {
+  if (winner === "human") {
+    header.textContent = "You win! " + humanScore + "-" + computerScore;
+  }
+  else {
+    header.textContent = "You lose! " + humanScore + "-" + computerScore;
+  }
+}
 
+function resetScores() {
+  humanScore = 0;
+  computerScore = 0;
+  round = 0;
+  roundText.textContent = "Round: 0";
+  humanScoreText.textContent = "Human Score: 0";
+  computerScoreText.textContent = "Computer Score: 0";
+}
 
 buttons.forEach((button) => {
 
