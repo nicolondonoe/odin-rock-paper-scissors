@@ -7,6 +7,7 @@ const humanScoreText = document.querySelector("#humanScore");
 const computerScoreText = document.querySelector("#computerScore");
 const roundText = document.querySelector("div.round");
 let round = 0;
+let winner;
 
 
 
@@ -87,12 +88,25 @@ function playRound(e) {
     }
   }
 
-  round = humanScore+computerScore;
-  roundText.textContent = "Round: " + round;
+  if (round !== 5) {
+    round = humanScore+computerScore;
+    roundText.textContent = "Round: " + round;
+  }
+  else {
+   winner = getWinner(humanScore, computerScore);
+  }
+
+  
+  
 }
 
 function getWinner(humanScore, computerScore) {
-
+  if (humanScore > computerScore) {
+    return "human";
+  }
+  else {
+    return "computer";
+  }
 }
 
 
