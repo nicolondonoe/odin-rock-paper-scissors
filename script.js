@@ -3,6 +3,9 @@ let humanScore = 0;
 let computerScore = 0;
 const buttons = document.querySelectorAll("button");
 const header = document.querySelector("h2");
+const humanScoreText = document.querySelector("#humanScore");
+console.log(humanScoreText)
+const computerScoreText = document.querySelector("#computerScore");
 
 
 
@@ -47,36 +50,43 @@ function playRound(e) {
     // if user chooses rock
     if (humanSelection === 'rock' && computerSelection === 'scissors') {
       humanScore++;
-      header.textContent = "Rock beats scissors. You win!"
+      humanScoreText.textContent = "Human Score: " + humanScore;
+      header.textContent = "Rock beats scissors. You win this round!";
 
     } else if (humanSelection === 'rock') {
       computerScore++;
-      header.textContent = "Computer choice is " + computerSelection + ". You lose..."
+      computerScoreText.textContent = "Computer Score: " + computerScore;
+      header.textContent = "Computer choice is " + computerSelection + ". You lose...";
     }
 
     // if user chooses scissors
     if (humanSelection === 'scissors' && computerSelection === 'paper') {
       humanScore++;
-      header.textContent = "Scissors beats paper. You win!"
+      humanScoreText.textContent = "Human Score: " + humanScore;
+      header.textContent = "Scissors beats paper. You win this round!";
       
     }
     else if (humanSelection === 'scissors') {
       computerScore++;
+      computerScoreText.textContent = "Computer Score: " + computerScore;
       header.textContent = "Computer choice is " + computerSelection + ". You lose..."
     }
 
     // if user chooses paper
     if (humanSelection === 'paper' && computerSelection === 'rock') {
       humanScore++;
-      console.log('Paper beats rock, you win!');
-
+      humanScoreText.textContent = "Human Score: " + humanScore;
+      header.textContent = "Paper beats rock. You win this round!";
     }
     else if (humanSelection === 'paper') {
       computerScore++;
-      header.textContent = "Computer choice is " + computerSelection + ". You lose..."
+      computerScoreText.textContent = "Computer Score: " + computerScore;
+      header.textContent = "Computer choice is " + computerSelection + ". You lose...";
     }
   }
 }
+
+
 
 
 
