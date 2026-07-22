@@ -11,12 +11,19 @@ body {
   gap: 2rem;
 }
 
+.results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding-block: 2rem;
+}
+
 .selection {
   flex: 0 1 150px;
 }
 
 button {
-  box-shadow: 0 0 1em;
   background-color: rgb(72, 119, 190);
   color: white;
   border: none;

@@ -1,6 +1,9 @@
 // Define global variables
 let humanScore = 0;
 let computerScore = 0;
+const buttons = document.querySelectorAll("button");
+
+
 
 
 
@@ -25,19 +28,15 @@ function getComputerChoice() {
   return computerChoice;
 }
 
-function getHumanChoice() {
-  let humanChoice = prompt("Rock, Paper, Scissors?");
-  console.log('Human choice is ' + humanChoice);
-  return humanChoice;
+function getHumanChoice(e) {
+  return e.target.textContent.toLowerCase();
 }
 
-function playRound() {
+function playRound(e) {
   // switch user input to lowercase
 
-  let humanSelection = getHumanChoice();
   let computerSelection = getComputerChoice();
-  humanSelection = humanSelection.toLowerCase();
-
+  let humanSelection = getHumanChoice(e);
 
   if (humanSelection === computerSelection) {
     return 'tie';
@@ -75,6 +74,14 @@ function playRound() {
     }
   }
 }
+
+
+
+buttons.forEach((button) => {
+
+  button.addEventListener("click", (e) => playRound(e));
+
+})
 
 
 
