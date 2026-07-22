@@ -4,8 +4,9 @@ let computerScore = 0;
 const buttons = document.querySelectorAll("button");
 const header = document.querySelector("h2");
 const humanScoreText = document.querySelector("#humanScore");
-console.log(humanScoreText)
 const computerScoreText = document.querySelector("#computerScore");
+const roundText = document.querySelector("div.round");
+let round = 0;
 
 
 
@@ -42,6 +43,7 @@ function playRound(e) {
 
   let computerSelection = getComputerChoice();
   let humanSelection = getHumanChoice(e);
+  
 
   if (humanSelection === computerSelection) {
     header.textContent = "It's a tie!"
@@ -84,9 +86,14 @@ function playRound(e) {
       header.textContent = "Computer choice is " + computerSelection + ". You lose...";
     }
   }
+
+  round = humanScore+computerScore;
+  roundText.textContent = "Round: " + round;
 }
 
+function getWinner(humanScore, computerScore) {
 
+}
 
 
 
